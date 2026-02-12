@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Para Priscila ❤️</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="cancion.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="falling-flowers-container"></div>
+
+    <div id="start-screen" class="screen active-screen">
+        <div class="start-content pulsate">
+            <h1>Una carta para ti... 🌹</h1>
+            <p>Toca para abrir</p>
+        </div>
+    </div>
+
+    <div id="intro-sequence" class="screen">
+        <div class="intro-text-container">
+            <p class="intro-phrase">Hoy vengo con el corazón en las manos…</p>
+            <p class="intro-phrase">No como quien juega, no como quien bromea...</p>
+            <p class="intro-phrase">Sino como el chico que se enamoró profundamente de ti.</p>
+        </div>
+    </div>
+
+    <div id="main-proposal" class="screen">
+        <div class="paper-card letter-texture" id="contract-card">
+            <div class="card-body">
+                <p class="romantic-text main-paragraph">
+                    Yo, <strong>Junniors Williams</strong>, con el corazón lleno de amor por ti, quiero decirte algo muy claro…
+                </p>
+                <p class="romantic-text">
+                    Quiero seguir escribiendo nuestra historia, porque eres el amor de mi vida, <strong>Priscila</strong>. ❤️
+                </p>
+                <p class="romantic-text lead-in">
+                    Y por eso hoy quiero hacerte una pregunta especial…
+                </p>
+
+                <h1 class="big-question">¿Me darías el honor de ser mi San Valentín? 🌹</h1>
+
+                <div class="signatures-area">
+                    <div class="sig-block filled-sig">
+                        <div class="sig-line font-signature">Junniors Williams</div>
+                        <div class="sig-label">El chico enamorado</div>
+                    </div>
+
+                    <div class="sig-block needs-sig">
+                        <label for="signature-pad" class="sig-instruction hide-on-capture">Firma aquí con tu dedito: ↓</label>
+                        <canvas id="signature-pad" width="300" height="100"></canvas>
+                        <div class="sig-label">Mi San Valentín (Priscila)</div>
+                        <button id="clearSigBtn" class="hide-on-capture">Borrar y reintentar</button>
+                    </div>
+                </div>
+                
+                <button id="finalizeBtn" class="hide-on-capture" disabled>Sellar Promesa ❤️</button>
+            </div>
+        </div>
+
+        <div id="success-message" class="hidden paper-card letter-texture">
+            <h2 class="success-title font-signature">¡Promesa Sellada!</h2>
+            <p class="romantic-text">Gracias por hacerme el hombre más feliz. Te amo.</p>
+            
+            <button id="downloadBtn" class="download-style">📥 Descargar nuestro contrato</button>
+            
+            <div style="font-size: 3rem; margin-top: 20px;">💏💍💐</div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

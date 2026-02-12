@@ -1,0 +1,169 @@
+/* RESET Y BASE */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    height: 100vh;
+    overflow: hidden;
+    /* Fondo romántico suave */
+    background: radial-gradient(circle at center, #fff5f7, #ffd1dc); 
+    font-family: 'Playfair Display', serif;
+}
+
+/* FUENTES DE APOYO */
+.font-signature { font-family: 'Great Vibes', cursive; }
+
+/* --- LLUVIA DE FLORES --- */
+#falling-flowers-container {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 1; overflow: hidden;
+}
+.flower {
+    position: absolute; top: -50px;
+    font-size: 20px;
+    animation: fall linear infinite;
+}
+@keyframes fall {
+    to { transform: translateY(110vh) rotate(360deg); }
+}
+
+/* --- PANTALLAS --- */
+.screen {
+    position: absolute; width: 100%; height: 100%;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    opacity: 0; pointer-events: none; transition: opacity 0.8s ease; z-index: 10;
+}
+.active-screen { opacity: 1; pointer-events: all; }
+
+/* PANTALLA 1: INICIO MEJORADO */
+#start-screen { cursor: pointer; background: rgba(255,255,255,0.4); }
+.start-content {
+    text-align: center; color: #d63352;
+    background: rgba(255,255,255,0.9);
+    padding: 30px 50px; border-radius: 50% / 10%; /* Forma elíptica */
+    box-shadow: 0 10px 30px rgba(214, 51, 82, 0.3);
+    border: 2px solid #ff8fa3;
+}
+.start-content h1 { font-family: 'Great Vibes', cursive; font-size: 3rem; margin-bottom: 10px;}
+.pulsate { animation: pulse 2s infinite ease-in-out; }
+@keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+
+/* PANTALLA 2: INTRO SECUENCIA */
+#intro-sequence { background: rgba(50, 0, 20, 0.9); color: #fff0f5; }
+.intro-text-container { text-align: center; padding: 20px; max-width: 80%; }
+.intro-phrase {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) translateY(30px);
+    width: 80%; text-align: center;
+    font-size: 1.8rem; line-height: 1.4; font-style: italic;
+    opacity: 0; transition: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.intro-phrase.active-phrase { opacity: 1; transform: translate(-50%, -50%) translateY(0); }
+
+/* PANTALLA 3: CARTA Y FIRMA */
+.paper-card {
+    background: #fffdf9; /* Color papel crema */
+    width: 90%; max-width: 550px;
+    padding: 30px;
+    box-shadow: 10px 10px 30px rgba(0,0,0,0.2);
+    border: 1px solid #e6d2c3;
+    position: relative; text-align: center;
+}
+/* Textura de papel sutil */
+.letter-texture {
+    background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23d63352' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");
+}
+
+.romantic-text { font-size: 1.1rem; color: #444; line-height: 1.6; margin-bottom: 15px; }
+.main-paragraph strong { color: #d63352; }
+.lead-in { margin-top: 25px; font-style: italic; color: #888; }
+.big-question {
+    font-family: 'Great Vibes', cursive; font-size: 3rem; color: #d63352;
+    margin: 20px 0 40px 0; line-height: 1.2; text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+/* Estilos del Área de Firma */
+.signatures-area {
+    display: flex; flex-direction: column; gap: 30px; margin-bottom: 30px;
+    align-items: center;
+}
+.sig-block { width: 100%; max-width: 300px;}
+.sig-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: #888; border-top: 1px solid #ccc; padding-top: 5px;}
+.sig-line.font-signature { font-size: 2rem; color: #d63352; padding-bottom: 5px; }
+
+.sig-instruction { display: block; font-size: 0.9rem; color: #d63352; margin-bottom: 5px; font-weight: bold;}
+
+/* Canvas de Firma */
+#signature-pad {
+    width: 100%; /* Ocupa el ancho del contenedor */
+    height: 100px; /* Altura fija */
+    border: 2px dashed #d63352; /* Borde punteado rojo */
+    background: #fff;
+    cursor: crosshair;
+    touch-action: none; /* IMPORTANTE: Evita scroll al firmar en móvil */
+    border-radius: 5px;
+}
+
+#clearSigBtn {
+    background: none; border: none; color: #999; font-size: 0.8rem;
+    text-decoration: underline; cursor: pointer; margin-top: 5px;
+}
+
+/* Botón Final */
+#finalizeBtn {
+    padding: 15px 40px; font-size: 1.3rem; border-radius: 50px; border: none;
+    font-family: 'Playfair Display', serif; transition: 0.3s;
+    background: #d63352; color: white; box-shadow: 0 4px 15px rgba(214, 51, 82, 0.3);
+    cursor: pointer;
+}
+/* Estado deshabilitado del botón */
+#finalizeBtn:disabled {
+    background: #e0e0e0; color: #999; box-shadow: none; cursor: not-allowed; opacity: 0.7;
+}
+
+.hidden { display: none !important; }
+.success-title { font-size: 3.5rem; color: #d63352; margin-bottom: 20px;}
+
+@media (max-width: 600px) {
+    .big-question { font-size: 2.2rem; }
+    .intro-phrase { font-size: 1.5rem; width: 90%;}
+    .paper-card { padding: 20px 15px; }
+}
+
+.download-style {
+    margin-top: 20px;
+    padding: 12px 25px;
+    background-color: #4CAF50; /* Verde esperanza o éxito */
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    transition: transform 0.2s;
+}
+
+.download-style:hover {
+    transform: scale(1.05);
+    background-color: #45a049;
+}
+
+/* AJUSTE EXTRA PARA CELULARES PEQUEÑOS */
+@media (max-height: 700px) {
+    .paper-card {
+        padding: 15px; /* Menos relleno */
+        max-height: 85vh; /* Que no ocupe toda la altura */
+        overflow-y: auto; /* Si el texto es muy largo, permite deslizar DENTRO de la carta */
+    }
+    .big-question {
+        font-size: 1.8rem; /* Letra un poco más chica */
+        margin: 10px 0;
+    }
+    .romantic-text {
+        font-size: 0.95rem;
+        margin-bottom: 10px;
+    }
+    /* Hacer el espacio de firma un poco más compacto */
+    #signature-pad {
+        height: 80px; 
+    }
+}
